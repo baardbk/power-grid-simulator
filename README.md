@@ -8,8 +8,12 @@ Simulation of a Norwegian 22 kV distribution network with:
 
 ## Status
 Work in progress
+- Grid model finished
+- load profiles mapped
+- first time simulation ran
 
-## Tech Stack
+
+## Planned Tech Stack
 - Python 3.13
 - pandapower
 - libiec61850
