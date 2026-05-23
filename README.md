@@ -10,7 +10,7 @@ Simulation of a Norwegian 22 kV distribution network with:
 Work in progress
 
 ## Tech Stack
-- Python 3.11+
+- Python 3.13
 - pandapower
 - libiec61850
 - InfluxDB + Grafana
