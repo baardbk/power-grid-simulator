@@ -48,7 +48,7 @@ def create_grid():
     r_ohm_per_km=0.2,
     x_ohm_per_km=0.1,
     c_nf_per_km=10,
-    max_i_ka=0.2,
+    max_i_ka=0.7,
     name="L1"
 )
         # linje 2
@@ -60,7 +60,7 @@ def create_grid():
     r_ohm_per_km=0.2,
     x_ohm_per_km=0.1,
     c_nf_per_km=10,
-    max_i_ka=0.2,
+    max_i_ka=0.5,
     name="L2"
 )
         # linje 3
@@ -72,7 +72,7 @@ def create_grid():
     r_ohm_per_km=0.2,
     x_ohm_per_km=0.1,
     c_nf_per_km=10,
-    max_i_ka=0.2,
+    max_i_ka=0.3,
     name="L3"
 )
         # linje 4
@@ -84,7 +84,7 @@ def create_grid():
     r_ohm_per_km=0.2,
     x_ohm_per_km=0.1,
     c_nf_per_km=10,
-    max_i_ka=0.2,
+    max_i_ka=0.3,
     name="L4"
 )
     # laster
@@ -97,6 +97,10 @@ def create_grid():
     # levere eller absorbere Q innenfor visse grenser)
     pp.create_sgen(net, bus=b_vind, p_mw=6, q_mvar=0.0, name="Vindpark")
 
+    return net
+
+def apply_fault(net, bus_idx, fault_impedance_ohm=0.01):
+    pp.create_load(net, bus=bus_idx, p_mw=20, q_mvar=0, name="Kortslutning")
     return net
 
 
