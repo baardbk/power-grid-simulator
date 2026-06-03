@@ -6,6 +6,8 @@ import pandapower as pp
 from protection.protection_check import run_protection_check
 from network.grid_model import apply_fault
 from network.grid_model import create_grid
+from iec61850.publisher import create_mqtt_client, publish_goose_event
+
 
 def isolate_fault(net):
     results = run_protection_check(net)
@@ -23,7 +25,9 @@ def isolate_fault(net):
     # Første utløser isolerer feilen
     first_trip = tripping[0]
     timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    
+    mqtt_client = create_mqtt_client()
+    publish_goose_event(mqtt_client, first_trip["line"], first_trip["trip_time_s"], first_trip["I_measured_ka"])
+    mqtt_client.disconnect()
     # Finn linjeindeks og koble ut
     line_idx = net.line[net.line["name"] == first_trip["line"]].index[0]
     net.line.at[line_idx, "in_service"] = False
@@ -44,4 +48,3 @@ if __name__ == "__main__":
     pp.runpp(net)
     print(net.res_bus[["vm_pu", "va_degree"]])
     print(net.res_ext_grid)
-    
