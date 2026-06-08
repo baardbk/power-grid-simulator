@@ -1,0 +1,6 @@
+pandapower==3.4.0
+paho-mqtt==2.1.0
+influxdb3-python
+matplotlib
+numpy
+pyiec61850
