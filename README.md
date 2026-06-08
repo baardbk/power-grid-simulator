@@ -88,13 +88,13 @@ power-grid-simulator/
 
 
 
-\ Python 3.13 (Anaconda)
+- Python 3.13 (Anaconda)
 
-\ Mosquitto MQTT broker
+- Mosquitto MQTT broker
 
-\ InfluxDB 3 Core
+- InfluxDB 3 Core
 
-\ Grafana
+- Grafana
 
 
 
@@ -104,7 +104,7 @@ pip install pandapower paho-mqtt influxdb3-python pyiec61850
 
 
 
-\## Running the simulation
+## Running the simulation
 
 
 
