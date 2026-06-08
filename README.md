@@ -1,42 +1,29 @@
-\# Power Grid Distribution Simulator
+# Power Grid Distribution Simulator
+
+Simulation of a Norwegian 22 kV radial distribution network with automated protection relay logic, IEC 61850 communication, and SCADA visualization.
+
+Built as a portfolio project to demonstrate practical competence in power systems engineering, industrial communication protocols, and energy data infrastructure.
 
 
 
-Simulation of a Norwegian 22 kV radial distribution network with automated 
-
-protection relay logic, IEC 61850 communication, and SCADA visualization.
+## What it does
 
 
+- Models a 132/22 kV substation with four outgoing feeders and a wind farm
 
-Built as a portfolio project to demonstrate practical competence in power 
+- Runs 24-hour load flow simulations with time-varying load and wind profiles
 
-systems engineering, industrial communication protocols, and energy data 
+- Implements IEC 60255 inverse-time overcurrent protection with automatic fault isolation
 
-infrastructure.
+- Publishes protection events as IEC 61850 GOOSE messages over MQTT
 
+- Stores simulation results in InfluxDB 3 Core time-series database
 
-
-\## What it does
-
-
-
-\- Models a 132/22 kV substation with four outgoing feeders and a wind farm
-
-\- Runs 24-hour load flow simulations with time-varying load and wind profiles
-
-\- Implements IEC 60255 inverse-time overcurrent protection with automatic 
-
-&#x20; fault isolation
-
-\- Publishes protection events as IEC 61850 GOOSE messages over MQTT
-
-\- Stores simulation results in InfluxDB 3 Core time-series database
-
-\- Visualizes voltage profiles and power flow in a Grafana SCADA dashboard
+- Visualizes voltage profiles and power flow in a Grafana SCADA dashboard
 
 
 
-\## Architecture
+## Architecture
 
 
 
@@ -60,13 +47,8 @@ Grafana (SCADA dashboard)
 
 
 
-\## Tech stack
+## Tech stack
 
-
-
-| Component | Tool |
-
-|---|---|
 
 | Network modeling | pandapower |
 
@@ -82,7 +64,7 @@ Grafana (SCADA dashboard)
 
 
 
-\## Project structure
+## Project structure
 
 
 
@@ -106,13 +88,13 @@ power-grid-simulator/
 
 
 
-\- Python 3.13 (Anaconda)
+\ Python 3.13 (Anaconda)
 
-\- Mosquitto MQTT broker
+\ Mosquitto MQTT broker
 
-\- InfluxDB 3 Core
+\ InfluxDB 3 Core
 
-\- Grafana
+\ Grafana
 
 
 
@@ -126,51 +108,43 @@ pip install pandapower paho-mqtt influxdb3-python pyiec61850
 
 
 
-1\. Start InfluxDB 3 Core
+1. Start InfluxDB 3 Core
 
-2\. Start Mosquitto broker
+2. Start Mosquitto broker
 
-3\. Run the 24-hour simulation and write to InfluxDB:
+3. Run the 24-hour simulation and write to InfluxDB:
 
 python scada/influx\_writer.py
 
 
 
-4\. To simulate a fault and observe protection response:
+4. To simulate a fault and observe protection response:
 
 python protection/fault\_isolation.py
 
 
 
-5\. Open Grafana at http://localhost:3000 and import 
-
-&#x20;  `scada/grafana\_dashboard.json`
-
-
-
-\## Key results
+5. Open Grafana at http://localhost:3000 and import 
+`scada/grafana\_dashboard.json`
 
 
 
-\- Voltage violations identified at Understasjon 3 during peak load hours 
+## Key results
 
-&#x20; (07:00-08:00 and 17:00-18:00) when wind generation is low
+- Voltage violations identified at Understasjon 3 during peak load hours 
 
-\- Automatic fault isolation demonstrated: L2 trips in 1.85 seconds for a 
+(07:00-08:00 and 17:00-18:00) when wind generation is low
 
-&#x20; fault at Understasjon 2, restoring normal voltage profile on healthy feeders
+- Automatic fault isolation demonstrated: L2 trips in 1.85 seconds for a fault at Understasjon 2, restoring normal voltage profile on healthy feeders
 
-\- Full IEC 61850 GOOSE event chain verified: fault detection → protection 
-
-&#x20; trip → MQTT publish → subscriber receive
+-Full IEC 61850 GOOSE event chain verified: fault detection → protection trip → MQTT publish → subscriber receive
 
 
+## Standards referenced
+- IEC 60255 — Measuring relays and protection equipment
+- IEC 61850 — Communication networks and systems in substations
 
-\## Standards referenced
+## Dashboard
 
-
-
-\- IEC 60255 — Measuring relays and protection equipment
-
-\- IEC 61850 — Communication networks and systems in substations
+![SCADA Dashboard](docs/dashboard_screenshot.png)
 
