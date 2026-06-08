@@ -1,0 +1,40 @@
+# System Architecture
+
+## Network topology
+
+Innmating 132kV (slack)
+      |
+      T1 (transformator 132/22kV, 40 MVA)
+      |
+Hovedstasjon 22kV ---- L4 12km ---- Vindpark (6 MW)
+      | L1 5km
+   Understasjon 1
+      | L2 8km
+   Understasjon 2
+      | L3 6km
+   Understasjon 3
+
+## Protection settings
+
+| Linje | Lengde | Max I (kA) | Pickup (kA) | TMS |
+|-------|--------|------------|-------------|-----|
+| L1    | 5 km   | 0.7        | 0.56        | 0.3 |
+| L2    | 8 km   | 0.5        | 0.40        | 0.3 |
+| L3    | 6 km   | 0.3        | 0.24        | 0.3 |
+| L4    | 12 km  | 0.3        | 0.24        | 0.3 |
+
+## Voltage limits
+
+- Upper limit: 1.05 pu
+- Lower limit: 0.90 pu (Norwegian grid code)
+
+## Fault isolation sequence
+
+1. Fault occurs at a bus
+2. Overcurrent protection detects I > I_pickup
+3. IEC 60255 inverse-time curve calculates trip time
+4. Nearest relay trips first (selectivity)
+5. Faulted line set to in_service = False
+6. GOOSE message published over MQTT
+7. Event logged with timestamp
+8. Post-fault load flow confirms healthy network state
