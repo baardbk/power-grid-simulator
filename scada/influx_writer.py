@@ -7,10 +7,14 @@ from network.time_simulation import run_time_simulation
 
 
 def create_influx_client():
+    # Token leses fra miljøvariabel, slik at den aldri ligger i koden
+    token = os.environ.get("INFLUX_TOKEN")
+    if not token:
+        raise RuntimeError("Sett miljøvariabelen INFLUX_TOKEN før du kjører skriptet.")
     client = InfluxDBClient3(
-        token="apiv3_wWJ8ivhdM5jLwC7eRsT-U_fO624Xy8dTPT4URWlFPPqCGlI9kcYVEu1XRafvzMB3tvDfzsxQ3N3imoRSWz6ATA",
-        host="http://localhost:8181",
-        database="power_grid"
+        token=token,
+        host=os.environ.get("INFLUX_HOST", "http://localhost:8181"),
+        database=os.environ.get("INFLUX_DATABASE", "power_grid")
     )
     return client
 

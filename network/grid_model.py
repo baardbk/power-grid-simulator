@@ -2,7 +2,7 @@ import pandapower as pp
 import pandapower.networks as pn
 
 def create_grid():
-    net = pp.create_empty_network(name = 'BKK-22kV-simulator', f_hz = 50.0, sn_mva = 100)
+    net = pp.create_empty_network(name = 'Grid-22kV-simulator', f_hz = 50.0, sn_mva = 100)
 
     # Oppretter buss 1 og 2
     b_hv = pp.create_bus(net, vn_kv=132, name = 'Innmating')

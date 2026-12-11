@@ -6,7 +6,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 def on_connect(client, userdata, flags, reason_code, properties):
     print(f"Koblet til MQTT-broker, statuskode: {reason_code}")
-    client.subscribe("BKK_SIM/#")
+    client.subscribe("GRID_SIM/#")
 
 def on_message(client, userdata, message):
     topic = message.topic
@@ -25,5 +25,5 @@ if __name__ == "__main__":
     client.on_connect = on_connect
     client.on_message = on_message
     client.connect("localhost", 1883)
-    print("Lytter etter IEC 61850 hendelser...")
+    print("Lytter etter vernhendelser (GOOSE-inspirerte meldinger over MQTT)...")
     client.loop_forever()
