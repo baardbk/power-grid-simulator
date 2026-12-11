@@ -32,10 +32,10 @@ if __name__ == "__main__":
     for r in results:
         print(r)
 
-print("\n--- KORTSLUTNING PÅ UNDERSTASJON 2 ---")
-net2 = create_grid()
-apply_fault(net2, bus_idx=4)
-pp.runpp(net2)
-results_fault = run_protection_check(net2)
-for r in results_fault:
-    print(r)
+    print("\n--- FEIL PÅ UNDERSTASJON 2 ---")
+    net2 = create_grid()
+    apply_fault(net2, bus_idx=4)
+    pp.runpp(net2)
+    results_fault = run_protection_check(net2)
+    for r in results_fault:
+        print(r)

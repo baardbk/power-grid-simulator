@@ -33,8 +33,8 @@ Hovedstasjon 22kV ---- L4 12km ---- Vindpark (6 MW)
 1. Fault occurs at a bus
 2. Overcurrent protection detects I > I_pickup
 3. IEC 60255 inverse-time curve calculates trip time
-4. Nearest relay trips first (selectivity)
+4. The relay with the shortest calculated trip time trips first (no coordinated time grading yet)
 5. Faulted line set to in_service = False
-6. GOOSE message published over MQTT
+6. GOOSE-inspired event message published over MQTT
 7. Event logged with timestamp
 8. Post-fault load flow confirms healthy network state

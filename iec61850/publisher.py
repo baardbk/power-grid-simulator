@@ -11,7 +11,7 @@ def create_mqtt_client():
     return client
 
 def publish_goose_event(client, line_name, trip_time, I_measured):
-    topic = f"BKK_SIM/PROT/PTOC1/{line_name}/Op"
+    topic = f"GRID_SIM/PROT/PTOC1/{line_name}/Op"
     
     payload = {
         "timestamp": datetime.datetime.now().isoformat(),
